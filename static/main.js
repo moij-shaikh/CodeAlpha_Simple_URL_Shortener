@@ -10,12 +10,13 @@ form.addEventListener('submit',function(e){
     e.preventDefault()
     const url = original_url.value;
     short_url.value=url
+    copy_btn.textContent="Copy"
     result.style.display="block"
 })
 
 copy_btn.addEventListener('click',function(e){
     navigator.clipboard.writeText(short_url.value)
-    copy_btn.textContent="Copied!"
+    copy_btn.textContent="Copied !"
 
 })
 
