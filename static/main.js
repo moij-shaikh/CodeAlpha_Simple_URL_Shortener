@@ -6,11 +6,23 @@ const copy_btn=document.getElementById("copy-btn")
 
 result.style.display = "none";
 
-form.addEventListener('submit',function(e){
+form.addEventListener('submit',async function(e){
     e.preventDefault()
     const url = original_url.value;
-    short_url.value=url
+    short_url.value=""
     copy_btn.textContent="Copy"
+    const req = await fetch("http://127.0.0.1:5000/api/shorten",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            url:url
+        })
+    })
+    const data= await req.text()
+    short_url.value=data
+
     result.style.display="block"
 })
 

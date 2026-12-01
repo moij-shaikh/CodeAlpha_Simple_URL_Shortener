@@ -10,9 +10,12 @@ engine=create_engine(db_url)
 class Base(DeclarativeBase):
     pass
 
-class urls(Base):
+class Urls(Base):
+    __tablename__='urls'
     id:Mapped[int]=mapped_column(primary_key=True)
     original_url:Mapped[str]
     short_code:Mapped[str]
     
 Base.metadata.create_all(engine)
+local_session=sessionmaker(bind=engine)
+db=local_session()
